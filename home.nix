@@ -111,6 +111,10 @@
   
   gtk = {
     enable = true;
+    font = {
+      name = "Montserrat Alternates";
+      size = 12;
+    };
     theme = {
       name = "Darkly";
       package = pkgs.nur.repos.quriosity.darkly-gtk;

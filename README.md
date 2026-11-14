@@ -110,7 +110,7 @@ User-level configuration:
 
 ## Installation
 
-The flake includes iNiR's NixOS module and enables `programs.inir.desktop`. It builds the Hub-capable `inir` CLI from the pinned `snowarch/inir-cli` input, builds `inir-accel` from its pinned Rust source, and copies requested family plugins from a commit-pinned `snowarch/inir-hub` input into the Nix-managed runtime. `INIR_ACCEL` points iNiR at the immutable Nix package rather than the mutable updater-managed user directory. GVfs is enabled for removable storage and MTP phones; it also enables UDisks2 for mounting drives from the file manager. Home Manager backs up existing conflicting files with the `.hm-bak` suffix on activation. The source pins are recorded in `flake.lock`; update the Hub pin with `nix flake lock --update-input inir-hub` and the accelerator pin with `nix flake lock --update-input inir-accel`. The current configuration selects all three families. This provides iNiR, Niri, and the Niri session; do not run iNiR's generic `./setup install` script on this NixOS setup. NixOS support in iNiR is experimental.
+The flake includes iNiR's NixOS module and enables `programs.inir.desktop`. It builds the Hub-capable `inir` CLI from the pinned `snowarch/inir-cli` input, builds `inir-accel` using the version in its pinned Cargo manifest, and copies requested family plugins from a commit-pinned `snowarch/inir-hub` input into the Nix-managed runtime. The family-aware wrapper preserves iNiR's package metadata and uses its QML-enabled Quickshell build. `programs.inir.excludedRuntimeDependencies` can omit selected iNiR packages from `environment.systemPackages`; exclude only packages whose features you do not use or provide another way. The NixOS Qt platform theme is set to `qt5ct` to match Home Manager's `qtct` setting, and GTK uses the configured Montserrat Alternates font. `INIR_ACCEL` points iNiR at the immutable Nix package rather than the mutable updater-managed user directory. GVfs is enabled for removable storage and MTP phones; it also enables UDisks2 for mounting drives from the file manager. Home Manager backs up existing conflicting files with the `.hm-bak` suffix on activation. The source pins are recorded in `flake.lock`; update the Hub pin with `nix flake lock --update-input inir-hub` and the accelerator pin with `nix flake lock --update-input inir-accel`. The current configuration selects all three families. This provides iNiR, Niri, and the Niri session; do not run iNiR's generic `./setup install` script on this NixOS setup. NixOS support in iNiR is experimental.
 
 Replace `hardware-configuration.nix` with the output of `nixos-generate-config` for your machine before the first build. The file in this repository belongs to the `asuspc` hardware.
 
@@ -128,6 +128,16 @@ After rebooting, choose the **Niri** session in SDDM to start iNiR. Choose any c
 ```bash
 programs.inir.families = [ "ii" "waffle" "iris" ];
 ```
+
+To omit an iNiR runtime package from the system profile, list the Nix package in `configuration.nix`:
+
+```nix
+programs.inir.excludedRuntimeDependencies = with pkgs; [
+  blueman
+];
+```
+
+Only exclude packages for features you do not use. Some dependencies may remain in the store because other packages still reference them.
 
 ## Updating
 

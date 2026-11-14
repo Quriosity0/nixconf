@@ -85,6 +85,7 @@ in
   networking.hostName = "asuspc";
   time.timeZone = "Europe/Moscow";
   system.nixos.label = "NixOS";
+  qt.platformTheme = "qt5ct";
 
   # --------------------------------------------------------------------------------------------------------
   # ---------------------------------------- HARDWARE DRIVERS ----------------------------------------------

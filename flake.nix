@@ -25,7 +25,7 @@
       flake = false;
     };
     inir-accel = {
-      url = "github:snowarch/inir-accel/v0.1.1";
+      url = "github:snowarch/inir-accel";
       flake = false;
     };
     proxy-suite = {
@@ -89,15 +89,11 @@
 
                 inir-accel = final.rustPlatform.buildRustPackage {
                   pname = "inir-accel";
-                  version = "0.1.1";
+                  version = (builtins.fromTOML (builtins.readFile "${inputs.inir-accel}/Cargo.toml")).workspace.package.version;
                   src = inputs.inir-accel;
                   cargoLock.lockFile = "${inputs.inir-accel}/Cargo.lock";
                   cargoBuildFlags = [ "-p" "inir-accel" ];
                   cargoTestFlags = [ "-p" "inir-core" "-p" "inir-accel" ];
-                  postPatch = ''
-                    substituteInPlace crates/inir-accel/src/main.rs \
-                      --replace-fail '"inir-accel 0.1.0 —' '"inir-accel 0.1.1 —'
-                  '';
                   postInstall = ''
                     install -Dm644 LICENSE "$out/share/licenses/inir-accel/LICENSE"
                     install -Dm644 LICENSE-GPL "$out/share/licenses/inir-accel/LICENSE-GPL"
@@ -111,7 +107,7 @@
                   };
                 };
 
-                inirWithFamilies = selectedFamilies:
+                inirWithFamilies = args@{ families, excludedRuntimeDependencies ? [ ] }:
                   let
                     base = inputs.inir.packages.${system}.inir;
                     familyInfo = {
@@ -119,12 +115,16 @@
                       waffle = { requires = [ "ii" ]; };
                       iris = { };
                     };
-                    requested = final.lib.unique selectedFamilies;
+                    requested = final.lib.unique args.families;
                     families = final.lib.unique (
                       final.lib.concatMap (family:
                         (familyInfo.${family}.requires or [ ]) ++ [ family ]
                       ) requested
                     );
+                    excludedRuntimeDependencyPaths = map toString excludedRuntimeDependencies;
+                    runtimeDependencies = final.lib.filter
+                      (dependency: !(builtins.elem (toString dependency) excludedRuntimeDependencyPaths))
+                      base.passthru.runtimeDependencies;
                     installFamily = family: ''
                       mkdir -p "$runtime/modules/${family}"
                       cp -a "${inputs.inir-hub}/families/${family}/." "$runtime/modules/${family}/"
@@ -133,6 +133,7 @@
                   final.stdenvNoCC.mkDerivation {
                     pname = "inir-with-families";
                     version = "${base.version}-hub-${builtins.substring 0 7 inputs.inir-hub.rev}-${final.lib.concatStringsSep "-" families}";
+                    passthru = base.passthru // { inherit runtimeDependencies; };
                     dontUnpack = true;
                     nativeBuildInputs = [ final.makeWrapper ];
                     installPhase = ''
@@ -148,10 +149,13 @@
                         chmod u+w "$runtime/plugins.list"
                       fi
                       printf '%s\n' '${final.lib.concatStringsSep "\n" families}' > "$runtime/plugins.list"
-                      makeWrapper ${base}/bin/inir "$out/bin/inir" \
+                      cp ${base}/bin/inir "$out/bin/inir-base"
+                      substituteInPlace "$out/bin/inir-base" \
+                        --replace-fail "${base}/share/quickshell/inir" "$runtime"
+                      makeWrapper "$out/bin/inir-base" "$out/bin/inir" \
                         --set INIR_SYSTEM_RUNTIME_DIR "$runtime" \
                         --set INIR_FALLBACK_SYSTEM_RUNTIME_DIR "$runtime" \
-                        --set INIR_QS_BIN "${final.quickshell}/bin/quickshell" \
+                        --set INIR_QS_BIN "${base.passthru.quickshell}/bin/quickshell" \
                         --set INIR_ACCEL "${final.inir-accel}/bin/inir-accel" \
                         --prefix PATH : "${final.lib.makeBinPath [ final.libsecret final.swayidle ]}"
                     '';
