@@ -34,6 +34,7 @@
     libsForQt5.qt5ct
     pcmanfm-qt
     kdePackages.ark
+    mangohud
 
     nur.repos.trev.helium
     nur.repos.quriosity.zen-browser
