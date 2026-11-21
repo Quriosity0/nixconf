@@ -72,7 +72,7 @@
                   pname = "inir-cli";
                   version = "unstable-${inputs.inir-cli.shortRev}";
                   src = inputs.inir-cli;
-                  vendorHash = "sha256-/S6D3nbvOq3z7Hakc8WdXQGAhRSZkujX2dBTFD0bUMI=";
+                  vendorHash = "sha256-dc8xjxjblPdJM0hQ6ndYd2SEd3Q777Edj8bYgeJ18Dg=";
                   subPackages = [ "cmd/inir" ];
                   ldflags = [
                     "-X github.com/snowarch/inir-cli/internal/buildinfo.Version=unstable-${inputs.inir-cli.shortRev}"
