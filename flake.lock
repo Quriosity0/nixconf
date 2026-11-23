@@ -408,11 +408,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795426522,
-        "narHash": "sha256-EVzCh9mCO87h+pC2eT8yLb4RmO9RO1uV+0c1xDGeDA8=",
+        "lastModified": 1795441915,
+        "narHash": "sha256-tZ2gGF1vjGPrhNMHB8/m2TgiWEz87iKUYJqty6YZblM=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "bb997fb8805af13ffa4032755337a61a38ab31d4",
+        "rev": "440d48758f2224a3326e3b3155fd3ca0f9457c15",
         "type": "github"
       },
       "original": {
@@ -432,11 +432,11 @@
         "zapret": "zapret"
       },
       "locked": {
-        "lastModified": 1794418703,
-        "narHash": "sha256-n/pxUnXiC3BcYzmllmrQa2JXRqXNOQQSxobUb73B2lY=",
+        "lastModified": 1795110106,
+        "narHash": "sha256-ljR1gckXCEssv1Q85m/uDogtQnAiHuY4Jqn07KqLCA4=",
         "owner": "FUFSoB",
         "repo": "proxy-suite-flake",
-        "rev": "c89a8f8816769514e5725fabbf1231089c8ae438",
+        "rev": "20a93718747df2d15ee91dfbc77386a46aeee018",
         "type": "github"
       },
       "original": {
