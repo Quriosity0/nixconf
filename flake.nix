@@ -44,7 +44,7 @@
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, nur, inir, proxy-suite, nixcord, millennium, nix-cachyos-kernel, ... }:
+  outputs = inputs@{ nixpkgs, home-manager, nur, inir, proxy-suite, nixcord, nix-cachyos-kernel, ... }:
     let
       system = "x86_64-linux";
     in
