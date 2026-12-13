@@ -133,7 +133,7 @@ in
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
       protontricks.enable = true;
-      package = pkgs.millennium-steam.override {
+      package = pkgs.steamWithMillennium.override {
         extraPkgs = pkgs: with pkgs; [
           freetype fontconfig libXcursor libXi libXinerama libXScrnSaver libpng libpulseaudio
         ];

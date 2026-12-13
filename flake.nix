@@ -40,11 +40,7 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
+    
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
@@ -65,7 +61,6 @@
 
           {
             nixpkgs.overlays = [
-              millennium.overlays.default
               nur.overlays.default
               (final: _prev: {
                 inir-cli = final.buildGoModule {
