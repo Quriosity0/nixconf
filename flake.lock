@@ -125,15 +125,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794594781,
-        "narHash": "sha256-VryCa7VTiCaCJeQfx2G2kntrwL5/Brm+xgroplRlmpk=",
+        "lastModified": 1796464029,
+        "narHash": "sha256-exSo+VkTt8DnlRmyyaCttnI+pcTDem90PkpJ7x5q09c=",
         "owner": "snowarch",
         "repo": "inir",
-        "rev": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+        "rev": "496f1a22343da9b2b9927a65b1b850eb8eacb74d",
         "type": "github"
       },
       "original": {
         "owner": "snowarch",
+        "ref": "v3.2.0",
         "repo": "inir",
         "type": "github"
       }
@@ -141,15 +142,16 @@
     "inir-accel": {
       "flake": false,
       "locked": {
-        "lastModified": 1794452246,
-        "narHash": "sha256-FfLI5lvIi0wGbfc149dvX94R/TeWCGuZYVtA7C1nqWs=",
+        "lastModified": 1795707055,
+        "narHash": "sha256-m6LtqqmC1vsVKFUJ3D2B0B8gZTqoRaPEjzgYfD8hqRo=",
         "owner": "snowarch",
         "repo": "inir-accel",
-        "rev": "aca63007617e08d15a87e55d087c64c502b71723",
+        "rev": "bf17b75e8a0500935f01ca7a0784570755ac325e",
         "type": "github"
       },
       "original": {
         "owner": "snowarch",
+        "ref": "v0.1.6",
         "repo": "inir-accel",
         "type": "github"
       }
@@ -157,15 +159,16 @@
     "inir-cli": {
       "flake": false,
       "locked": {
-        "lastModified": 1794673354,
-        "narHash": "sha256-rnzDQ5LVkErCa7tQaAWTAgNg5GNRmtPs7DYfcUzp/64=",
+        "lastModified": 1796366414,
+        "narHash": "sha256-mHrLKfwwdd8if0halQXNNDrD7k867Ep9OVVeXAZIc/Y=",
         "owner": "snowarch",
         "repo": "inir-cli",
-        "rev": "5ed9829efd24672ee24ad53a9d5d00d3752dc784",
+        "rev": "dacb97a7fa1366a693f1563dcef4e018a5a42d77",
         "type": "github"
       },
       "original": {
         "owner": "snowarch",
+        "ref": "v0.2.22",
         "repo": "inir-cli",
         "type": "github"
       }
@@ -173,11 +176,11 @@
     "inir-hub": {
       "flake": false,
       "locked": {
-        "lastModified": 1794677903,
-        "narHash": "sha256-agPBngGuWb3ckTw3EqQo2mXFJY9h+JoneE+sU6L4agU=",
+        "lastModified": 1797182105,
+        "narHash": "sha256-aOnBDxtErAUeSvgHqJ0SLXtxFsPUuzSMtct12/Ltytw=",
         "owner": "snowarch",
         "repo": "inir-hub",
-        "rev": "299578ded6b04c5895f9a5ad6f4fa6752cc15520",
+        "rev": "c962ec61d2e4694557f2df6a77409c14563399ea",
         "type": "github"
       },
       "original": {

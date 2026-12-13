@@ -13,7 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     inir = {
-      url = "github:snowarch/inir";
+      url = "github:snowarch/inir/v3.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     inir-hub = {
@@ -21,11 +21,11 @@
       flake = false;
     };
     inir-cli = {
-      url = "github:snowarch/inir-cli";
+      url = "github:snowarch/inir-cli/v0.2.22";
       flake = false;
     };
     inir-accel = {
-      url = "github:snowarch/inir-accel";
+      url = "github:snowarch/inir-accel/v0.1.6";
       flake = false;
     };
     proxy-suite = {
@@ -109,6 +109,7 @@
                       ii = { };
                       waffle = { requires = [ "ii" ]; };
                       iris = { };
+                      nihil = { requires = [ "ii" ]; };
                     };
                     requested = final.lib.unique args.families;
                     families = final.lib.unique (

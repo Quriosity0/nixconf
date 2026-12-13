@@ -5,12 +5,12 @@ let
 in
 {
   options.programs.inir.families = lib.mkOption {
-    type = lib.types.listOf (lib.types.enum [ "ii" "waffle" "iris" ]);
+    type = lib.types.listOf (lib.types.enum [ "ii" "waffle" "iris" "nihil" ]);
     default = [ "iris" ];
-    example = [ "ii" "waffle" "iris" ];
+    example = [ "ii" "waffle" "iris" "nihil" ];
     description = ''
       iNiR desktop families to include in the Nix-managed runtime.
-      Waffle automatically includes its required Material (ii) family.
+      Waffle and NiHiL automatically include their required Material (ii) family.
     '';
   };
 

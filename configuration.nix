@@ -140,13 +140,13 @@ in
       };
       extraCompatPackages = with pkgs; [
         nur.repos.quriosity.proton-cachyos-v3
-        nur.repos.quriosity.ge-proton
+        proton-ge-bin
       ];
     };
     inir = {
       enable = true;
       desktop.enable = true;
-      families = [ "iris" "waffle" "ii" ];
+      families = [ "iris" "waffle" "ii" "nihil" ];
       extraPackages = with pkgs; [
         libsecret
         swayidle
