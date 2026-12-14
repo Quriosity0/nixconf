@@ -305,6 +305,11 @@ in
     };
   };
 
+  systemd.user.services.inir.serviceConfig.Environment = [
+    "QT_QPA_PLATFORMTHEME=qt5ct"
+    "QT_STYLE_OVERRIDE=Darkly"
+  ];
+
   environment = {
     stub-ld.enable = false;
     sessionVariables = {

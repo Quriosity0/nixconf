@@ -137,6 +137,25 @@
                       mkdir -p "$runtime" "$out/bin"
                       cp -a ${base}/share/quickshell/inir/. "$runtime/"
                       chmod u+w "$runtime" "$runtime/modules"
+                      chmod u+w "$runtime/defaults/niri/config.d"
+                      chmod u+w "$runtime/scripts" "$runtime/sdata/subcmd-install" "$runtime/sdata/lib"
+                      for theme_file in \
+                        "$runtime/defaults/niri/config.d/40-environment.kdl" \
+                        "$runtime/scripts/inir" \
+                        "$runtime/sdata/subcmd-install/3.files.sh" \
+                        "$runtime/sdata/lib/functions.sh" \
+                        "$runtime/sdata/lib/doctor.sh"; do
+                        if [ -f "$theme_file" ]; then
+                          chmod u+w "$theme_file"
+                        fi
+                      done
+                      sed -i 's/QT_QPA_PLATFORMTHEME "kde"/QT_QPA_PLATFORMTHEME "qt5ct"/g; s/QT_QPA_PLATFORMTHEME "qt6ct"/QT_QPA_PLATFORMTHEME "qt5ct"/g' \
+                        "$runtime/defaults/niri/config.d/40-environment.kdl" \
+                        "$runtime/scripts/inir" \
+                        "$runtime/sdata/subcmd-install/3.files.sh" \
+                        "$runtime/sdata/lib/functions.sh" \
+                        "$runtime/sdata/lib/doctor.sh"
+                      sed -i 's/export QT_QPA_PLATFORMTHEME=kde/export QT_QPA_PLATFORMTHEME=qt5ct/g' "$runtime/scripts/inir"
                       # wf-recorder does not support the stale standalone -t argument.
                       chmod u+w "$runtime/scripts/videos" "$runtime/scripts/videos/record.sh"
                       sed -i '/^[[:space:]]*-t[[:space:]]*$/d' "$runtime/scripts/videos/record.sh"
@@ -151,8 +170,10 @@
                       makeWrapper "$out/bin/inir-base" "$out/bin/inir" \
                         --set INIR_SYSTEM_RUNTIME_DIR "$runtime" \
                         --set INIR_FALLBACK_SYSTEM_RUNTIME_DIR "$runtime" \
-                        --set INIR_QS_BIN "${base.passthru.quickshell}/bin/quickshell" \
+                        --set INIR_QS_BIN "${base.passthru.prebuilt.qs-rs}/runtime/${base.passthru.prebuilt.qs-rs.version}/bin/qs" \
                         --set INIR_ACCEL "${final.inir-accel}/bin/inir-accel" \
+                        --set INIR_QT_QPA_PLATFORMTHEME "qt5ct" \
+                        --set INIR_QT_STYLE_OVERRIDE "Darkly" \
                         --prefix PATH : "${final.lib.makeBinPath [ final.libsecret final.swayidle ]}"
                     '';
                     meta = {
