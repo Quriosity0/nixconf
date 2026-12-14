@@ -13,7 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     inir = {
-      url = "github:snowarch/inir/v3.2.0";
+      url = "github:snowarch/inir";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     inir-hub = {
@@ -25,7 +25,7 @@
       flake = false;
     };
     inir-accel = {
-      url = "github:snowarch/inir-accel/v0.1.6";
+      url = "github:snowarch/inir-accel/v0.1.11";
       flake = false;
     };
     proxy-suite = {
@@ -86,6 +86,8 @@
                   pname = "inir-accel";
                   version = (builtins.fromTOML (builtins.readFile "${inputs.inir-accel}/Cargo.toml")).workspace.package.version;
                   src = inputs.inir-accel;
+                  nativeBuildInputs = [ final.pkg-config ];
+                  buildInputs = [ final.sqlite ];
                   cargoLock.lockFile = "${inputs.inir-accel}/Cargo.lock";
                   cargoBuildFlags = [ "-p" "inir-accel" ];
                   cargoTestFlags = [ "-p" "inir-core" "-p" "inir-accel" ];
@@ -156,9 +158,6 @@
                         "$runtime/sdata/lib/functions.sh" \
                         "$runtime/sdata/lib/doctor.sh"
                       sed -i 's/export QT_QPA_PLATFORMTHEME=kde/export QT_QPA_PLATFORMTHEME=qt5ct/g' "$runtime/scripts/inir"
-                      # wf-recorder does not support the stale standalone -t argument.
-                      chmod u+w "$runtime/scripts/videos" "$runtime/scripts/videos/record.sh"
-                      sed -i '/^[[:space:]]*-t[[:space:]]*$/d' "$runtime/scripts/videos/record.sh"
                       ${final.lib.concatMapStringsSep "\n" installFamily families}
                       if [ -e "$runtime/plugins.list" ]; then
                         chmod u+w "$runtime/plugins.list"

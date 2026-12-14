@@ -125,16 +125,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796464029,
-        "narHash": "sha256-exSo+VkTt8DnlRmyyaCttnI+pcTDem90PkpJ7x5q09c=",
+        "lastModified": 1797229289,
+        "narHash": "sha256-omCmgdlnWy1s2EJOLcA0X4i5MIDKAD2WsObbIM2gFb4=",
         "owner": "snowarch",
         "repo": "inir",
-        "rev": "496f1a22343da9b2b9927a65b1b850eb8eacb74d",
+        "rev": "0493dc993e41f72093e629474df803cd523ecea4",
         "type": "github"
       },
       "original": {
         "owner": "snowarch",
-        "ref": "v3.2.0",
         "repo": "inir",
         "type": "github"
       }
@@ -142,16 +141,16 @@
     "inir-accel": {
       "flake": false,
       "locked": {
-        "lastModified": 1795707055,
-        "narHash": "sha256-m6LtqqmC1vsVKFUJ3D2B0B8gZTqoRaPEjzgYfD8hqRo=",
+        "lastModified": 1797227546,
+        "narHash": "sha256-d/+USHPA/AZ02FyeiVDuVd7u8sRQ7uyotJJCjVWNBk8=",
         "owner": "snowarch",
         "repo": "inir-accel",
-        "rev": "bf17b75e8a0500935f01ca7a0784570755ac325e",
+        "rev": "e10acff33a5514ab9a8e073847029ed5130d6bfa",
         "type": "github"
       },
       "original": {
         "owner": "snowarch",
-        "ref": "v0.1.6",
+        "ref": "v0.1.11",
         "repo": "inir-accel",
         "type": "github"
       }
@@ -176,11 +175,11 @@
     "inir-hub": {
       "flake": false,
       "locked": {
-        "lastModified": 1797182105,
-        "narHash": "sha256-aOnBDxtErAUeSvgHqJ0SLXtxFsPUuzSMtct12/Ltytw=",
+        "lastModified": 1797228704,
+        "narHash": "sha256-6mwsqBexyBo4Jlu7xrUyl44lhsuCwzrBtOOBCmRMAdg=",
         "owner": "snowarch",
         "repo": "inir-hub",
-        "rev": "c962ec61d2e4694557f2df6a77409c14563399ea",
+        "rev": "edfd44bcd7a6761308c28aaae3155e9fa5177c11",
         "type": "github"
       },
       "original": {
