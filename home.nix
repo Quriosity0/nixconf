@@ -43,6 +43,7 @@
     nur.repos.quriosity.horizon
     nur.repos.quriosity.openide
     nur.repos.quriosity.materialgram
+    nur.repos.quriosity.hammerpro
   ];
 
   programs = {
