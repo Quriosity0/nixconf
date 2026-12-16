@@ -52,7 +52,7 @@ in
     ];
     kernelModules = [ "v4l2loopback" "ntsync" "uinput" ];
     extraModprobeConfig = ''
-      options v4l2loopback devices=1 video_nr=1 card_label="OBS Cam" exclusive_caps=1
+      options v4l2loopback
     '';
     tmp.cleanOnBoot = true;
   };
@@ -247,6 +247,7 @@ in
     packages = with pkgs; [
       freetype
       fontconfig
+      corefonts
       dejavu_fonts
       (google-fonts.override {
         fonts = [ "MontserratAlternates" ];

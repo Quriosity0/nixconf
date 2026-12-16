@@ -19,7 +19,6 @@
         temurin-bin-25
       ];
     })
-    droidcam
     sourcegit
     faugus-launcher
     vmware-workstation
@@ -39,7 +38,6 @@
     nur.repos.trev.helium
     nur.repos.quriosity.zen-browser
     nur.repos.quriosity.bol
-    nur.repos.quriosity.cinnabar
     nur.repos.quriosity.horizon
     nur.repos.quriosity.openide
     nur.repos.quriosity.materialgram
